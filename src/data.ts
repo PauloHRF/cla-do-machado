@@ -16,8 +16,15 @@ export interface Ponto {
 }
 
 export interface Jornal {
-  slug: string; nome: string; edicao: number; data?: string; manchete?: string; imagem: string;
+  slug: string; nome: string; edicao: number; data?: string; manchete?: string;
+  /** Capa (página 1). */
+  imagem: string;
+  /** Páginas seguintes (2, 3, ...), na ordem de leitura. */
+  paginas?: string[];
 }
+
+/** Todas as páginas de uma edição, da capa à última. */
+export const paginasDe = (j: Jornal) => [j.imagem, ...(j.paginas ?? [])].filter(Boolean);
 
 export interface Panteao {
   slug: string; nome: string; subtitulo: string; tipo: "deus" | "historia"; ordem: number; corpo: string;
