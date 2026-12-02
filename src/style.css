@@ -321,6 +321,15 @@ h2.ribbon .ast, summary.ribbon .ast { font-size: 0.7em; margin-left: -6px; align
 .leitor-area { flex: 1; position: relative; overflow: hidden; touch-action: none; cursor: grab; }
 .leitor-area:active { cursor: grabbing; }
 .leitor-area img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; user-select: none; box-shadow: 0 4px 24px rgb(0 0 0 / 0.6); }
+.leitor-pag { min-width: 3.5em; text-align: center; font: 1.2rem/1 var(--display); letter-spacing: 0.05em; color: #f3e3bd; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.leitor-barra .btn:disabled { opacity: 0.4; cursor: default; filter: none; }
+@media (max-width: 480px) {
+  .leitor-barra { gap: 4px; padding: 6px 8px; }
+  .leitor-barra .btn { min-width: 40px; padding-inline: 8px; }
+  .leitor-pag { min-width: 3em; font-size: 1.1rem; }
+}
+/* telas muito estreitas: sem os botões +/− (a pinça e o toque duplo continuam dando zoom) */
+@media (max-width: 350px) { .leitor-barra [data-z="-"], .leitor-barra [data-z="+"] { display: none; } }
 
 /* grupos retráteis dos filtros */
 details.grupo > summary.ribbon { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; user-select: none; font-family: var(--display); font-weight: 400; color: var(--accent); font-size: 1.7rem; line-height: 1; margin: 24px 0 12px; padding: 0; }

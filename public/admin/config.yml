@@ -172,7 +172,14 @@ collections:
       - { name: edicao, label: "Edição (número)", widget: number, value_type: int }
       - { name: data, label: "Data no mundo (ex.: 21º dia de Decarion, ano 1497)", widget: string, required: false }
       - { name: manchete, label: "Manchete (descrição da imagem)", widget: string, required: false }
-      - { name: imagem, label: "Imagem da edição", widget: image }
+      - { name: imagem, label: "Capa (página 1)", widget: image }
+      - name: paginas
+        label: "Páginas seguintes (2, 3, ...)"
+        label_singular: Página
+        widget: list
+        required: false
+        hint: "Para jornais com mais de uma página: adicione uma imagem por página, na ordem de leitura (arraste para reordenar). Deixe vazio se o jornal tiver só a capa."
+        field: { name: imagem, label: Página, widget: image }
 
   - name: viagem
     label: Viagem (terreno e estradas)

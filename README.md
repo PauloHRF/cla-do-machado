@@ -66,7 +66,12 @@ Os domínios são definidos por hexágono em `src/content/viagem/dominios.json` 
 Camada *Filtros → Alcance do Clã (temporada 4)*: todos os hexágonos a até **10 passos** do hexágono de Sheidrost (`src/alcance.ts`: `RAIO` e `CENTRO_SLUG`). É calculada pela grade de hexágonos, sem imagem.
 
 ## Jornais
-Aba **Jornais** no menu: lista as edições (`src/content/jornais`, mais recentes primeiro). Cada edição é um arquivo JSON com `nome`, `edicao`, `data`, `manchete` e `imagem` (em `public/img/jornais/`). Clicar na miniatura abre o jornal em tela cheia, com zoom (roda do mouse, botões, duplo clique, pinça) e arrastar. Também dá para cadastrar pelo `/admin → Jornais`. Use imagens grandes (ex.: 1200 px de largura, WebP) para o texto ficar legível.
+Aba **Jornais** no menu: lista as edições (`src/content/jornais`, mais recentes primeiro). Cada edição é um arquivo JSON com `nome`, `edicao`, `data`, `manchete`, `imagem` (a capa, página 1) e, se o jornal tiver mais de uma página, `paginas` (lista com as imagens das páginas 2, 3, ..., na ordem de leitura). Clicar na miniatura abre o jornal em tela cheia, com zoom (roda do mouse, botões, duplo clique, pinça) e arrastar. Em edições com várias páginas, a miniatura mostra quantas são e o leitor troca de página pelos botões ‹ ›, pelas setas ←/→ (ou PageUp/PageDown) do teclado e deslizando para o lado (sem zoom). Também dá para cadastrar pelo `/admin → Jornais`: envie a capa em **Capa (página 1)** e as demais em **Páginas seguintes** (uma imagem por página; arraste para reordenar). Use imagens grandes (ex.: 1200 px de largura, WebP) para o texto ficar legível.
+
+```json
+{ "nome": "O Koboldiário", "edicao": 323, "imagem": "/img/koboldiario-323-1.webp",
+  "paginas": ["/img/koboldiario-323-2.webp", "/img/koboldiario-323-3.webp"] }
+```
 
 ## Botão do link de um local
 Cidades e pontos podem ter um **link externo** (vira um botão na página do local). O campo **"Texto do botão do link"** (`link_texto`, no `/admin`) personaliza o texto (ex.: "Ouvir a música"); vazio = "Abrir link". Em cidades que têm mapa de cidade, o botão "Mapa" externo não aparece (só o "Mapa da cidade", em verde).
